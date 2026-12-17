@@ -38,8 +38,12 @@ jobs:
           persist-credentials: false
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        env:
+          # Read `go 1.27` rather than the toolchain line, so check-latest picks the newest patch
+          GOTOOLCHAIN: local
         with:
           go-version-file: go.mod
+          check-latest: true
 
       - name: Run go vet
         run: go vet ./...
@@ -134,8 +138,12 @@ jobs:
           persist-credentials: false
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        env:
+          # Read `go 1.27` rather than the toolchain line, so check-latest picks the newest patch
+          GOTOOLCHAIN: local
         with:
           go-version-file: go.mod
+          check-latest: true
 
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
@@ -293,8 +301,12 @@ jobs:
           persist-credentials: false
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        env:
+          # Read `go 1.27` rather than the toolchain line, so check-latest picks the newest patch
+          GOTOOLCHAIN: local
         with:
           go-version-file: go.mod
+          check-latest: true
 
       - name: Resolve base image
         id: base
