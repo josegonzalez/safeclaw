@@ -2,6 +2,8 @@ module github.com/josegonzalez/safeclaw
 
 go 1.27
 
+toolchain go1.27.5
+
 require (
 	charm.land/huh/v2 v2.0.3
 	github.com/charmbracelet/x/ansi v0.12.0
