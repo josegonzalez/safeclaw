@@ -6,8 +6,8 @@ toolchain go1.27.5
 
 require (
 	charm.land/huh/v2 v2.0.3
-	github.com/charmbracelet/x/ansi v0.12.0
-	github.com/coder/websocket v1.8.16
+	github.com/charmbracelet/x/ansi v0.12.1
+	github.com/coder/websocket v1.8.17
 	github.com/creack/pty v1.1.24
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
@@ -23,7 +23,7 @@ require (
 	charm.land/bubbletea/v2 v2.2.0 // indirect
 	charm.land/lipgloss/v2 v2.1.1 // indirect
 	dario.cat/mergo v1.0.2 // indirect
-	github.com/air-verse/air v1.67.6 // indirect
+	github.com/air-verse/air v1.68.0 // indirect
 	github.com/andybalholm/brotli v1.2.7 // indirect
 	github.com/atotto/clipboard v0.1.4 // indirect
 	github.com/catppuccin/go v0.3.0 // indirect
