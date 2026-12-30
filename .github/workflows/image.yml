@@ -1,0 +1,58 @@
+name: image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - "setup/**"
+      - go.mod
+      - go.sum
+      - "internal/variant/**"
+      - .github/workflows/image.yml
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - "setup/**"
+      - go.mod
+      - go.sum
+      - "internal/variant/**"
+      - .github/workflows/image.yml
+  # The apt packages the build installs change without code changes, so the
+  # image is also built weekly.
+  schedule:
+    - cron: "47 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Builds what release.yml publishes, without pushing it, so a broken image is
+  # caught before a release.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        env:
+          # Read `go 1.27` rather than the toolchain line, so check-latest picks the newest patch
+          GOTOOLCHAIN: local
+        with:
+          go-version-file: go.mod
+          check-latest: true
+      - name: Build the image
+        run: docker build -t safeclaw .
+      - name: Build the sandbox variant
+        run: |
+          mkdir -p /tmp/variant-context
+          go run ./cmd/safeclaw variant dockerfile sandbox > /tmp/variant-context/Dockerfile
+          docker build --build-arg BASE=safeclaw -t safeclaw:sandbox /tmp/variant-context
